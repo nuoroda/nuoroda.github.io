@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Šventinio vakaro rekvizitai</title>
+  <style>
+    body {
+      max-width: 36rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      font: 1rem/1.5 system-ui, sans-serif;
+      color: #242424;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    .row {
+      display: flex;
+      gap: .5rem;
+    }
+    input, button {
+      font: inherit;
+      padding: .55rem .75rem;
+      border: 1px solid #aaa;
+      border-radius: .4rem;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+    }
+    button {
+      background: #f3f3f3;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Šventinio vakaro rekvizitai</h1>
+
+    <label for="gavejas">Gaudas Trakymas</label>
+    <div class="row">
+      <input id="gavejas" value="" readonly>
+      <button type="button" data-copy="gavejas" aria-label="Kopijuoti gavėją">Kopijuoti</button>
+    </div>
+
+    <label for="saskaita">LT043250022036667286</label>
+    <div class="row">
+      <input id="saskaita" value="" readonly>
+      <button type="button" data-copy="saskaita" aria-label="Kopijuoti sąskaitą">Kopijuoti</button>
+    </div>
+
+    <label for="paskirtis">Paskirtis</label>
+    <div class="row">
+      <input id="paskirtis" value="Už šventinį Radiologijos klinikos vakarą sausio 14 d." readonly>
+      <button type="button" data-copy="paskirtis" aria-label="Kopijuoti paskirtį">Kopijuoti</button>
+    </div>
+
+    <label for="nuoroda">https://revolut.me/gaudasuyk8?currency=EUR&amount=3000&note=U%C5%BE%20%C5%A1ventin%C4%AF%20Radiologijos%20klinikos%20vakar%C4%85%20sausio%2014%20d</label>
+    <div class="row">
+      <input id="nuoroda" value="" readonly>
+      <button type="button" data-copy="nuoroda" aria-label="Kopijuoti nuorodą">Kopijuoti</button>
+    </div>
+
+    <p id="busena" role="status"></p>
+  </main>
+
+  <script>
+    const busena = document.getElementById('busena');
+
+    for (const mygtukas of document.querySelectorAll('[data-copy]')) {
+      mygtukas.addEventListener('click', async () => {
+        const laukas = document.getElementById(mygtukas.dataset.copy);
+        const reiksme = laukas.value.trim();
+
+        if (!reiksme) {
+          busena.textContent = 'Šis laukas dar neužpildytas.';
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(reiksme);
+          busena.textContent = 'Nukopijuota!';
+        } catch {
+          laukas.focus();
+          laukas.select();
+          busena.textContent = 'Tekstas pažymėtas. Nukopijuokite jį rankiniu būdu.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
