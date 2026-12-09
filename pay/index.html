@@ -5,71 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Šventinio vakaro rekvizitai</title>
   <style>
+    * { box-sizing: border-box; }
+
     body {
-      max-width: 36rem;
-      margin: 3rem auto;
-      padding: 0 1rem;
-      font: 1rem/1.5 system-ui, sans-serif;
-      color: #242424;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background: #000;
+      color: #fff;
+      font: 1rem/1.45 Arial, sans-serif;
     }
+
+    main { width: min(100%, 27rem); }
+
+    h1 {
+      margin: 0 0 .75rem;
+      font-size: 1.65rem;
+      text-align: center;
+    }
+
+    .panel {
+      padding: 1.25rem;
+      border: 1px solid #fff;
+      background: #323232;
+    }
+
+    .field + .field { margin-top: 1rem; }
+
     label {
       display: block;
-      margin-top: 1rem;
-      font-weight: 600;
+      margin-bottom: .35rem;
+      font-weight: bold;
     }
-    .row {
-      display: flex;
-      gap: .5rem;
-    }
-    input, button {
-      font: inherit;
-      padding: .55rem .75rem;
+
+    input, textarea, button { font: inherit; }
+
+    input, textarea {
+      display: block;
+      width: 100%;
+      padding: .65rem .75rem;
       border: 1px solid #aaa;
-      border-radius: .4rem;
+      border-radius: 0;
+      background: #141414;
+      color: #fff;
     }
-    input {
-      flex: 1;
-      min-width: 0;
+
+    textarea { resize: vertical; }
+
+    input::placeholder { color: #b8b8b8; font-style: italic; }
+
+    input:focus, textarea:focus, button:focus-visible {
+      outline: 2px solid #04c800;
+      outline-offset: -2px;
     }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .65rem;
+      margin-top: .5rem;
+    }
+
     button {
-      background: #f3f3f3;
+      padding: .45rem .8rem;
+      border: 1px solid #fff;
+      border-radius: 0;
+      background: #000;
+      color: #fff;
       cursor: pointer;
+    }
+
+    button:hover { background: #1c1c1c; }
+
+    #busena {
+      min-height: 1.45em;
+      margin: .75rem 0 0;
+      color: #d3efcb;
+      font-size: .9rem;
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <main>
     <h1>Šventinio vakaro rekvizitai</h1>
+    <div class="panel">
+      <div class="field">
+        <label for="gavejas">Gavėjas</label>
+        <input id="gavejas" value="Gaudas Trakymas" placeholder="Gavėjo vardas arba pavadinimas" readonly>
+        <div class="actions">
+          <button type="button" data-copy="gavejas" aria-label="Kopijuoti gavėją">Kopijuoti</button>
+        </div>
+      </div>
 
-    <label for="gavejas">Gavėjas</label>
-    <div class="row">
-      <input id="gavejas" value="Gaudas Trakymas" readonly>
-      <button type="button" data-copy="gavejas" aria-label="Kopijuoti gavėją">Kopijuoti</button>
+      <div class="field">
+        <label for="saskaita">Sąskaita</label>
+        <input id="saskaita" value="LT043250022036667286" placeholder="Sąskaitos numeris" readonly>
+        <div class="actions">
+          <button type="button" data-copy="saskaita" aria-label="Kopijuoti sąskaitą">Kopijuoti</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="paskirtis">Paskirtis</label>
+        <textarea id="paskirtis" rows="2" readonly>Už šventinį Radiologijos klinikos vakarą sausio 14 d.</textarea>
+        <div class="actions">
+          <button type="button" data-copy="paskirtis" aria-label="Kopijuoti paskirtį">Kopijuoti</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="nuoroda">Nuoroda</label>
+        <input id="nuoroda" value="https://revolut.me/gaudasuyk8?currency=EUR&amount=3000&note=U%C5%BE%20%C5%A1ventin%C4%AF%20Radiologijos%20klinikos%20vakar%C4%85%20sausio%2014%20d" placeholder="Registracijos nuoroda" readonly>
+        <div class="actions">
+          <button type="button" data-copy="nuoroda" aria-label="Kopijuoti nuorodą">Kopijuoti</button>
+          <button type="button" id="atidaryti" aria-label="Atidaryti nuorodą naujame skirtuke">Atidaryti ↗</button>
+        </div>
+      </div>
+
+      <p id="busena" role="status"></p>
     </div>
-
-    <label for="saskaita">Sąskaita</label>
-    <div class="row">
-      <input id="saskaita" value="LT043250022036667286" readonly>
-      <button type="button" data-copy="saskaita" aria-label="Kopijuoti sąskaitą">Kopijuoti</button>
-    </div>
-
-    <label for="paskirtis">Paskirtis</label>
-    <div class="row">
-      <input id="paskirtis" value="Už šventinį Radiologijos klinikos vakarą sausio 14 d." readonly>
-      <button type="button" data-copy="paskirtis" aria-label="Kopijuoti paskirtį">Kopijuoti</button>
-    </div>
-
-    <label for="nuoroda">Nuoroda</label>
-    <div class="row">
-      <input id="nuoroda" value="https://revolut.me/gaudasuyk8?currency=EUR&amount=3000&note=U%C5%BE%20%C5%A1ventin%C4%AF%20Radiologijos%20klinikos%20vakar%C4%85%20sausio%2014%20d" readonly>
-      <button type="button" data-copy="nuoroda" aria-label="Kopijuoti nuorodą">Kopijuoti</button>
-    </div>
-
-    <p id="busena" role="status"></p>
   </main>
 
   <script>
     const busena = document.getElementById('busena');
+    const nuoroda = document.getElementById('nuoroda');
 
     for (const mygtukas of document.querySelectorAll('[data-copy]')) {
       mygtukas.addEventListener('click', async () => {
@@ -91,6 +154,31 @@
         }
       });
     }
+
+    document.getElementById('atidaryti').addEventListener('click', () => {
+      const adresas = nuoroda.value.trim();
+
+      if (!adresas) {
+        busena.textContent = 'Nuoroda dar neįrašyta.';
+        return;
+      }
+
+      let url;
+      try {
+        url = new URL(adresas);
+      } catch {
+        busena.textContent = 'Nuorodos adresas netinkamas.';
+        return;
+      }
+
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+        busena.textContent = 'Nuoroda turi prasidėti https:// arba http://.';
+        return;
+      }
+
+      busena.textContent = '';
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+    });
   </script>
 </body>
 </html>
