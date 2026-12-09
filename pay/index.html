@@ -4,6 +4,236 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Šventinio vakaro rekvizitai</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --acid: #39ff14;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 1rem;
+      display: grid;
+      place-items: center;
+      background: #000;
+      color: #fff;
+      font: 1rem/1.45 Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 34rem);
+    }
+
+    h1 {
+      margin: 0 0 .75rem;
+      font-size: clamp(1.25rem, 5vw, 1.65rem);
+      text-align: center;
+    }
+
+    .panel {
+      padding: clamp(.85rem, 3.5vw, 1.4rem);
+      border: 1px solid #fff;
+      background: #323232;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .35rem .5rem;
+      align-items: start;
+    }
+
+    .field + .field {
+      margin-top: 1rem;
+    }
+
+    label {
+      grid-column: 1 / -1;
+      font-weight: bold;
+    }
+
+    input, button {
+      min-height: 44px;
+      padding: .5rem .65rem;
+      border-radius: 0;
+      color: #fff;
+      font: inherit;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #aaa;
+      background: #141414;
+    }
+
+    input::placeholder {
+      color: #b8b8b8;
+      font-style: italic;
+    }
+
+    input:focus {
+      outline: 2px solid var(--acid);
+      outline-offset: -2px;
+    }
+
+    .actions {
+      display: flex;
+      gap: .4rem;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: 1px solid #fff;
+      background: #000;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #atidaryti {
+      border-color: var(--acid);
+    }
+
+    @media (hover: hover) {
+      button:hover {
+        background: #fff;
+        color: #000;
+        border-color: var(--acid);
+      }
+    }
+
+    button:active,
+    button:focus-visible {
+      background: #fff;
+      color: #000;
+      border-color: var(--acid);
+      outline: 1px solid var(--acid);
+      outline-offset: 1px;
+    }
+
+    #busena {
+      min-height: 1.45em;
+      margin: .75rem 0 0;
+      color: var(--acid);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 480px) {
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Šventinio vakaro rekvizitai</h1>
+
+    <div class="panel">
+      <div class="field">
+        <label for="gavejas">Gavėjas</label>
+        <input id="gavejas" type="text" value="Gaudas Trakymas" placeholder="Gavėjo vardas arba pavadinimas" readonly>
+        <div class="actions">
+          <button type="button" data-copy="gavejas" aria-label="Kopijuoti gavėją">Kopijuoti</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="saskaita">Sąskaita</label>
+        <input id="saskaita" type="text" value="LT043250022036667286" placeholder="Sąskaitos numeris" readonly>
+        <div class="actions">
+          <button type="button" data-copy="saskaita" aria-label="Kopijuoti sąskaitą">Kopijuoti</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="paskirtis">Paskirtis</label>
+        <input id="paskirtis" type="text" value="Už šventinį Radiologijos klinikos vakarą sausio 14 d." readonly>
+        <div class="actions">
+          <button type="button" data-copy="paskirtis" aria-label="Kopijuoti paskirtį">Kopijuoti</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="nuoroda">Nuoroda</label>
+        <input id="nuoroda" type="url" value="https://revolut.me/gaudasuyk8?currency=EUR&amount=3000&note=U%C5%BE%20%C5%A1ventin%C4%AF%20Radiologijos%20klinikos%20vakar%C4%85%20sausio%2014%20d" placeholder="Registracijos nuoroda" readonly>
+        <div class="actions">
+          <button type="button" data-copy="nuoroda" aria-label="Kopijuoti nuorodą">Kopijuoti</button>
+          <button type="button" id="atidaryti" aria-label="Atidaryti nuorodą naujame skirtuke">Atidaryti</button>
+        </div>
+      </div>
+
+      <p id="busena" role="status"></p>
+    </div>
+  </main>
+
+  <script>
+    const busena = document.getElementById('busena');
+    const nuoroda = document.getElementById('nuoroda');
+
+    for (const mygtukas of document.querySelectorAll('[data-copy]')) {
+      mygtukas.addEventListener('click', async () => {
+        const laukas = document.getElementById(mygtukas.dataset.copy);
+        const reiksme = laukas.value.trim();
+
+        if (!reiksme) {
+          busena.textContent = 'Šis laukas dar neužpildytas.';
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(reiksme);
+          busena.textContent = 'Nukopijuota!';
+        } catch {
+          laukas.focus();
+          laukas.select();
+          busena.textContent = 'Tekstas pažymėtas. Nukopijuokite jį rankiniu būdu.';
+        }
+      });
+    }
+
+    document.getElementById('atidaryti').addEventListener('click', () => {
+      const adresas = nuoroda.value.trim();
+
+      if (!adresas) {
+        busena.textContent = 'Nuoroda dar neįrašyta.';
+        return;
+      }
+
+      let url;
+
+      try {
+        url = new URL(adresas);
+      } catch {
+        busena.textContent = 'Įrašykite visą nuorodą su https:// arba http://.';
+        return;
+      }
+
+      if (!['https:', 'http:'].includes(url.protocol)) {
+        busena.textContent = 'Nuoroda turi prasidėti https:// arba http://.';
+        return;
+      }
+
+      busena.textContent = '';
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html><!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Šventinio vakaro rekvizitai</title>
   <style>
     * { box-sizing: border-box; }
 
